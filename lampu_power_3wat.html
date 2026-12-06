@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lampu Rumah - DIGITMART</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">DIGITMART</div>
+        <a href="index.html" class="kembali">Kembali</a>
+    </header>
+
+    <main class="detail-produk">
+
+        <div class="foto-detail">
+            <img
+                src="image/lampu_3wat.png"
+                alt="Lampu dekorasi">
+        </div>
+
+        <div class="info-detail">
+
+            <span class="diskon">PROMO 20%</span>
+
+            <h1>Lampu POWER 3 Wat (isi 4)</h1>
+
+            <p class="harga-lama">Rp.71.781</p>
+
+            <p class="harga-detail">Rp.57.425</p>
+
+            <p class="deskripsi-detail">
+                * Bisa di pakai hingga 15,000 jam<br> 
+                * Tidak boros listrik <br>
+                * Terdapat 2 varian warna COOLDAYLIGHT dan WARMWHITE<br>
+                * Bisa di gunakan di semua Fitting lampu<br>
+                * Standar SNI & usia pakai lebih awet
+            </p>
+
+            <h3>Jumlah Produk</h3>
+
+            <div class="jumlah">
+                <button onclick="ubahJumlah(-1)">-</button>
+
+                <span id="jumlah">1</span>
+
+                <button onclick="ubahJumlah(1)">+</button>
+            </div>
+
+            <button class="btn-beli" onclick="beli()">
+                BELI SEKARANG
+            </button>
+
+            <p class="catatan">
+                Pengiriman dan pembayaran akan
+                dikonfirmasi melalui WhatsApp.
+            </p>
+
+        </div>
+
+        <script>
+
+        let jumlah = 1;
+
+        function ubahJumlah(nilai) {
+
+            jumlah += nilai;
+
+            if (jumlah < 1) {
+                jumlah = 1;
+            }
+
+            document.getElementById("jumlah").innerText = jumlah;
+
+        }
+
+        function beli() {
+
+            let nomorWA = "6285770106683";
+
+            let pesan = "Halo, saya ingin membeli Lampu POWER 3 wat (ISI 4) sebanyak "
+                      + jumlah + " buah.";
+
+            let link = "https://wa.me/" + nomorWA
+                     + "?text=" + encodeURIComponent(pesan);
+
+            window.open(link, "_blank");
+
+        }
+
+    </script>
+    
+</body>
+</html>
